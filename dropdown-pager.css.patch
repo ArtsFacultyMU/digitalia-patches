@@ -1,0 +1,20 @@
+diff --git a/css/dropdown-pager.css b/css/dropdown-pager.css
+index 62eed34..f689325 100644
+--- a/css/dropdown-pager.css
++++ b/css/dropdown-pager.css
+@@ -45,6 +45,7 @@
+   display: flex;
+ }
+ 
++/* begin islandora-muni
+ .pager--dropdown .pager__item--previous a,
+ .pager--dropdown .pager__item--next a {
+   display: inline-flex;
+@@ -71,6 +72,7 @@
+   outline: 2px solid var(--dropdown-pager-border-focus);
+   outline-offset: 2px;
+ }
++end islandora-muni */
+ 
+ .pager--dropdown .pager__item--disabled {
+   cursor: not-allowed;
