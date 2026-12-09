@@ -1,0 +1,19 @@
+diff --git a/src/EventSubscriber/DiscoverChildThumbnailSubscriber.php b/src/EventSubscriber/DiscoverChildThumbnailSubscriber.php
+index 97b014f..95da3f2 100644
+--- a/src/EventSubscriber/DiscoverChildThumbnailSubscriber.php
++++ b/src/EventSubscriber/DiscoverChildThumbnailSubscriber.php
+@@ -53,8 +53,13 @@ class DiscoverChildThumbnailSubscriber extends AbstractImageDiscoverySubscriber
+ 
+       $node_storage = $this->entityTypeManager->getStorage('node');
+ 
+-      $results = $node_storage->getQuery()
++      // pictura specific, include image nodes depicting work
++      $or_condition_group = $node_storage->getQuery()->orConditionGroup()
+         ->condition('field_member_of', $node->id())
++        ->condition('field_depicts', $node->id());
++
++      $results = $node_storage->getQuery()
++        ->condition($or_condition_group)
+         ->sort('field_weight')
+         // XXX: field_weight is nullable or not unique, so break ties by sorting
+         // on the node ID.
