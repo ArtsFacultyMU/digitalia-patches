@@ -1,0 +1,22 @@
+diff --git a/core/lib/Drupal/Core/ParamConverter/ParamConverterManager.php b/core/lib/Drupal/Core/ParamConverter/ParamConverterManager.php
+index bc79b4912de..6a9471f7087 100644
+--- a/core/lib/Drupal/Core/ParamConverter/ParamConverterManager.php
++++ b/core/lib/Drupal/Core/ParamConverter/ParamConverterManager.php
+@@ -34,6 +34,17 @@ public function getConverter($converter) {
+       return $this->converters->get($converter);
+     }
+ 
++    // Workaround: Drupal's lazy-service proxy renaming can leak the
++    // "drupal.proxy_original_service.X" ID into the locator's key map
++    // instead of the plain service ID. Retry under the plain ID.
++    $proxy_prefix = 'drupal.proxy_original_service.';
++    if (str_starts_with($converter, $proxy_prefix)) {
++      $plain_id = substr($converter, strlen($proxy_prefix));
++      if ($this->converters->has($plain_id)) {
++        return $this->converters->get($plain_id);
++      }
++    }
++
+     throw new \InvalidArgumentException(sprintf('No converter has been registered for %s', $converter));
+   }
+ 
