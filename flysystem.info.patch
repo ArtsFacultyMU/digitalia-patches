@@ -1,0 +1,11 @@
+diff --git a/flysystem.info.yml b/flysystem.info.yml
+index 0bbbd9f..695a15d 100644
+--- a/flysystem.info.yml
++++ b/flysystem.info.yml
+@@ -4,4 +4,4 @@ package: Flysystem
+ type: module
+ core_version_requirement: ^11.0
+ lifecycle: deprecated
+-lifecycle_link: See https://www.drupal.org/project/flysystem
+\ No newline at end of file
++lifecycle_link: https://www.drupal.org/project/flysystem
